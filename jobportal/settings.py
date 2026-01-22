@@ -15,10 +15,11 @@ DEBUG = os.environ.get('DEBUG', 'True') == 'True'
 
 # 🌍 HOSTS (important for deployment)
 ALLOWED_HOSTS = [
-    '127.0.0.1',
-    'localhost',
-    '.onrender.com',   # Render
-    '.railway.app',    # Railway (optional)
+    "*"
+    #'127.0.0.1',
+    #'localhost',
+    #'.onrender.com',   # Render
+    #'.railway.app',    # Railway (optional)
 ]
 
 
