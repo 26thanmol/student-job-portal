@@ -1,215 +1,561 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Student Job Portal</title>
+<meta charset="UTF-8">
+<title>Student Job Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
 
-    <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: #f4f7fb;
-        }
+body{
+min-height:100vh;
+background:
+radial-gradient(circle at top left,#c7f0ff,transparent 35%),
+radial-gradient(circle at bottom right,#d7ccff,transparent 35%),
+linear-gradient(135deg,#dbeafe,#eef2ff);
+padding:40px 20px;
+}
 
-        .hero {
-            background: linear-gradient(135deg, #2563eb, #4f46e5);
-            color: white;
-            padding: 80px 0;
-            text-align: center;
-        }
+/* Main App Shell */
+.wrapper{
+max-width:1280px;
+margin:auto;
+background:rgba(17,24,39,.95);
+backdrop-filter:blur(16px);
+border-radius:32px;
+overflow:hidden;
+box-shadow:
+0 30px 80px rgba(0,0,0,.22);
+}
 
-        .search-card {
-            margin-top: -40px;
-            border-radius: 18px;
-        }
+/* NAVBAR */
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:28px 40px;
+background:#0f172a;
+color:white;
+}
 
-        .job-card {
-            border-radius: 18px;
-            border: none;
-            transition: 0.3s;
-        }
+.logo{
+font-size:32px;
+font-weight:800;
+color:#60a5fa;
+}
 
-        .job-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 16px 30px rgba(0,0,0,0.12);
-        }
+.nav-links{
+display:flex;
+gap:28px;
+}
 
-        .job-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+.nav-links a{
+color:#cbd5e1;
+text-decoration:none;
+font-weight:500;
+}
 
-        .company-logo {
-            width: 60px;
-            height: 60px;
-            object-fit: contain;
-            background: #f1f1f1;
-            border-radius: 10px;
-            padding: 6px;
-        }
+.nav-links a:hover{
+color:white;
+}
 
-        .company-logo.placeholder {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 22px;
-            background: #0d6efd;
-            color: white;
-        }
+/* HERO */
+.hero{
+padding:55px 45px 70px;
+background:
+linear-gradient(135deg,#111827,#1e293b);
+color:white;
+}
 
-        .job-badge {
-            font-size: 12px;
-            padding: 6px 12px;
-            border-radius: 20px;
-            background: #eef2ff;
-            color: #4338ca;
-            font-weight: 600;
-        }
+.hero h1{
+font-size:54px;
+line-height:1.1;
+margin-bottom:14px;
+}
 
-        footer {
-            background: #0f172a;
-            color: #c7d2fe;
-            margin-top: 80px;
-        }
-    </style>
+.hero p{
+color:#94a3b8;
+margin-bottom:30px;
+font-size:18px;
+}
+
+/* Search Pill */
+.search-box{
+display:flex;
+gap:12px;
+background:white;
+padding:12px;
+border-radius:60px;
+box-shadow:0 10px 30px rgba(0,0,0,.12);
+flex-wrap:wrap;
+}
+
+.search-box input,
+.search-box select{
+border:none;
+outline:none;
+padding:16px;
+font-size:15px;
+flex:1;
+min-width:180px;
+}
+
+.search-box button{
+background:#2563eb;
+border:none;
+color:white;
+padding:16px 36px;
+border-radius:40px;
+font-weight:700;
+cursor:pointer;
+}
+
+/* CONTENT AREA */
+.content{
+display:grid;
+grid-template-columns:300px 1fr;
+gap:26px;
+padding:35px;
+background:#e2e8f0;
+}
+
+/* SIDEBAR */
+.sidebar{
+background:white;
+border-radius:22px;
+padding:26px;
+box-shadow:0 8px 20px rgba(0,0,0,.05);
+height:fit-content;
+}
+
+.sidebar h3{
+margin-bottom:20px;
+}
+
+.filter-group{
+margin-bottom:24px;
+}
+
+.filter-group h5{
+margin-bottom:12px;
+font-size:15px;
+}
+
+.filter-group label{
+display:block;
+margin:10px 0;
+color:#475569;
+}
+
+.sidebar input[type=text],
+.sidebar select{
+width:100%;
+padding:12px 14px;
+border:1px solid #d1d5db;
+border-radius:12px;
+outline:none;
+}
+
+.apply-filter{
+width:100%;
+padding:14px;
+background:#111827;
+border:none;
+color:white;
+border-radius:14px;
+font-weight:700;
+cursor:pointer;
+}
+
+.clear-btn{
+display:block;
+margin-top:10px;
+text-align:center;
+text-decoration:none;
+color:#2563eb;
+font-weight:600;
+}
+
+/* JOB SECTION */
+.section-title{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.section-title h2{
+font-size:34px;
+}
+
+.badge-sort{
+background:white;
+padding:10px 18px;
+border-radius:30px;
+font-size:14px;
+}
+
+.jobs-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(310px,1fr));
+gap:22px;
+}
+
+.job-card{
+background:white;
+border-radius:22px;
+padding:24px;
+transition:.3s;
+box-shadow:0 8px 20px rgba(0,0,0,.04);
+}
+
+.job-card:hover{
+transform:translateY(-7px);
+box-shadow:0 18px 34px rgba(0,0,0,.08);
+}
+
+.company{
+display:flex;
+gap:14px;
+align-items:center;
+margin-bottom:18px;
+}
+
+.company-logo{
+width:58px;
+height:58px;
+border-radius:14px;
+background:#e0e7ff;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:700;
+font-size:20px;
+}
+
+.job-card h4{
+font-size:22px;
+}
+
+.company-name{
+color:#475569;
+}
+
+.badges{
+margin:15px 0;
+}
+
+.tag{
+display:inline-block;
+padding:6px 12px;
+border-radius:18px;
+font-size:12px;
+margin-right:8px;
+font-weight:600;
+}
+
+.tag1{
+background:#ede9fe;
+color:#6d28d9;
+}
+
+.tag2{
+background:#dcfce7;
+color:#15803d;
+}
+
+.location{
+margin:12px 0;
+color:#334155;
+}
+
+.desc{
+color:#475569;
+line-height:1.6;
+}
+
+.salary{
+margin-top:18px;
+font-weight:700;
+font-size:20px;
+}
+
+.view-btn{
+display:block;
+margin-top:20px;
+text-align:center;
+background:#0f172a;
+color:white;
+padding:14px;
+border-radius:14px;
+text-decoration:none;
+font-weight:600;
+}
+
+/* Pagination */
+.pagination{
+display:flex;
+justify-content:center;
+gap:15px;
+margin-top:35px;
+}
+
+.pagination a,
+.pagination span{
+background:white;
+padding:12px 18px;
+border-radius:12px;
+text-decoration:none;
+}
+
+/* Footer */
+footer{
+text-align:center;
+padding:28px;
+background:#0f172a;
+color:#94a3b8;
+}
+
+/* Mobile */
+@media(max-width:950px){
+.content{
+grid-template-columns:1fr;
+}
+
+.hero h1{
+font-size:40px;
+}
+
+.nav-links{
+display:none;
+}
+}
+</style>
 </head>
+
 <body>
+
+<div class="wrapper">
+
+<!-- NAV -->
+<div class="navbar">
+<div class="logo">∞</div>
+
+<div class="nav-links">
+<a href="#">Find Jobs</a>
+<a href="#">Upload Job</a>
+<a href="#">Resources</a>
+<a href="#">About</a>
+</div>
+</div>
 
 <!-- HERO -->
 <section class="hero">
-    <div class="container">
-        <h1>Where Talent Meets Opportunity</h1>
-        <p>On-Campus • Off-Campus • Government Jobs</p>
-    </div>
+<h1>Find Your Dream Job ✨</h1>
+<p>On-Campus • Off-Campus • Government Opportunities</p>
+
+<form method="GET" class="search-box">
+
+<input
+type="text"
+name="q"
+placeholder="Search title, company, location"
+value="{{ query|default:'' }}">
+
+<select name="job_type">
+<option value="">All Job Types</option>
+<option value="on-campus">On Campus</option>
+<option value="off-campus">Off Campus</option>
+<option value="government">Government</option>
+</select>
+
+<select name="qualification">
+<option value="">Qualification</option>
+<option value="graduate">Graduate</option>
+<option value="postgraduate">Post Graduate</option>
+</select>
+
+<button type="submit">
+Search
+</button>
+
+</form>
 </section>
 
-<!-- SEARCH & FILTER -->
-<div class="container">
-    <div class="card shadow-lg search-card">
-        <div class="card-body p-4">
-            <form method="get" class="row g-3">
+<!-- CONTENT -->
+<div class="content">
 
-                <div class="col-lg-4">
-                    <input type="text" name="q" class="form-control form-control-lg"
-                           placeholder="Search title, company, location"
-                           value="{{ query|default:'' }}">
-                </div>
+<!-- SIDEBAR FILTER -->
+<form method="GET" class="sidebar">
 
-                <div class="col-lg-3">
-                    <select name="job_type" class="form-select form-select-lg">
-                        <option value="">All Job Types</option>
-                        <option value="on-campus" {% if selected_job_type == 'on-campus' %}selected{% endif %}>On Campus</option>
-                        <option value="off-campus" {% if selected_job_type == 'off-campus' %}selected{% endif %}>Off Campus</option>
-                        <option value="government" {% if selected_job_type == 'government' %}selected{% endif %}>Government</option>
-                    </select>
-                </div>
+<h3>Filters</h3>
 
-                <div class="col-lg-3">
-                    <select name="qualification" class="form-select form-select-lg">
-                        <option value="">All Qualifications</option>
-                        <option value="10th" {% if selected_qualification == '10th' %}selected{% endif %}>10th</option>
-                        <option value="12th" {% if selected_qualification == '12th' %}selected{% endif %}>12th</option>
-                        <option value="graduate" {% if selected_qualification == 'graduate' %}selected{% endif %}>Graduate</option>
-                        <option value="postgraduate" {% if selected_qualification == 'postgraduate' %}selected{% endif %}>Post Graduate</option>
-                    </select>
-                </div>
+<div class="filter-group">
+<h5>Job Type</h5>
 
-                <div class="col-lg-2 d-grid">
-                    <button class="btn btn-primary btn-lg">Search</button>
-                </div>
+<label>
+<input type="checkbox" name="job_type" value="full-time">
+ Full Time
+</label>
 
-            </form>
-        </div>
-    </div>
+<label>
+<input type="checkbox" name="job_type" value="internship">
+ Internship
+</label>
+
+<label>
+<input type="checkbox" name="job_type" value="remote">
+ Remote
+</label>
 </div>
+
+<div class="filter-group">
+<h5>Experience</h5>
+
+<select name="experience">
+<option value="">Any</option>
+<option value="entry">Entry Level</option>
+<option value="mid">Mid Level</option>
+<option value="senior">Senior</option>
+</select>
+</div>
+
+<div class="filter-group">
+<h5>Minimum Salary</h5>
+
+<select name="salary">
+<option value="">Any</option>
+<option value="300000">3 LPA+</option>
+<option value="500000">5 LPA+</option>
+<option value="800000">8 LPA+</option>
+</select>
+</div>
+
+<div class="filter-group">
+<h5>Location</h5>
+<input
+type="text"
+name="location"
+placeholder="Enter city">
+</div>
+
+<button class="apply-filter" type="submit">
+Apply Filters
+</button>
+
+<a href="/" class="clear-btn">
+Clear Filters
+</a>
+
+</form>
 
 <!-- JOB LIST -->
-<div class="container mt-5">
-    <div class="row g-4">
+<div>
 
-        {% for job in jobs %}
-        <div class="col-lg-4 col-md-6">
-            <div class="card job-card h-100">
-                <div class="card-body p-4">
-
-                    <div class="job-header mb-3">
-                        {% if job.company_logo %}
-                            <img src="{{ job.company_logo.url }}" class="company-logo" alt="{{ job.company }}">
-                        {% else %}
-                            <div class="company-logo placeholder">
-                                {{ job.company|slice:":1" }}
-                            </div>
-                        {% endif %}
-
-                        <div>
-                            <h6 class="fw-bold mb-1">{{ job.title }}</h6>
-                            <p class="mb-0 text-muted">{{ job.company }}</p>
-                        </div>
-                    </div>
-
-                    <span class="job-badge">{{ job.job_type|title }}</span>
-
-                    <p class="mt-2 text-muted">📍 {{ job.location }}</p>
-
-                    <p class="small text-muted">
-                        {{ job.description|truncatewords:18 }}
-                    </p>
-
-                    <a href="{% url 'job_detail' job.id %}"
-                       class="btn btn-success w-100 mt-3">
-                        View Details →
-                    </a>
-
-                </div>
-            </div>
-        </div>
-
-        {% empty %}
-        <div class="col-12 text-center text-muted fs-5">
-            No jobs available
-        </div>
-        {% endfor %}
-
-    </div>
-
-    <!-- PAGINATION -->
-    <nav class="mt-5">
-        <ul class="pagination justify-content-center">
-
-            {% if jobs.has_previous %}
-            <li class="page-item">
-                <a class="page-link" href="?page={{ jobs.previous_page_number }}">Previous</a>
-            </li>
-            {% endif %}
-
-            <li class="page-item active">
-                <span class="page-link">{{ jobs.number }}</span>
-            </li>
-
-            {% if jobs.has_next %}
-            <li class="page-item">
-                <a class="page-link" href="?page={{ jobs.next_page_number }}">Next</a>
-            </li>
-            {% endif %}
-
-        </ul>
-    </nav>
+<div class="section-title">
+<h2>Recommended Jobs</h2>
+<div class="badge-sort">
+Most Recent
+</div>
 </div>
 
-<!-- FOOTER -->
-<footer class="text-center py-4">
-    <div class="container">
-        <p class="mb-1 fw-semibold">© 2026 Student Job Portal</p>
-        <small>Made By Anmol</small>
-    </div>
+<div class="jobs-grid">
+
+{% for job in jobs %}
+<div class="job-card">
+
+<div class="company">
+
+<div class="company-logo">
+{{ job.company|slice:":1" }}
+</div>
+
+<div>
+<h4>{{ job.title }}</h4>
+<div class="company-name">
+{{ job.company }}
+</div>
+</div>
+
+</div>
+
+<div class="badges">
+<span class="tag tag1">
+{{ job.job_type }}
+</span>
+
+<span class="tag tag2">
+{{ job.qualification }}
+</span>
+</div>
+
+<div class="location">
+📍 {{ job.location }}
+</div>
+
+<div class="desc">
+{{ job.description|truncatewords:18 }}
+</div>
+
+<div class="salary">
+₹3–8 LPA
+</div>
+
+<a
+href="{% url 'job_detail' job.id %}"
+class="view-btn">
+View Details →
+</a>
+
+</div>
+{% empty %}
+
+<div class="job-card">
+No jobs available
+</div>
+
+{% endfor %}
+
+</div>
+
+<!-- Pagination -->
+<div class="pagination">
+
+{% if jobs.has_previous %}
+<a href="?page={{jobs.previous_page_number}}">
+Previous
+</a>
+{% endif %}
+
+<span>
+{{jobs.number}}
+</span>
+
+{% if jobs.has_next %}
+<a href="?page={{jobs.next_page_number}}">
+Next
+</a>
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 Student Job Portal • Built by Anmol
 </footer>
+
+</div>
 
 </body>
 </html>
